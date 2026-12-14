@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1310">
+  <meta name="description" content="Banua Coffee — ruang nyaman untuk menikmati kopi berkualitas dan berbagi cerita.">
+  <title>Banua Coffee | Ora Et Labora</title>
+
+  <!-- Favicon Logo Banua Coffee -->
+  <link rel="icon" type="favicon/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+ 
+  <style>
+   
+   :root {
+      --espresso: #1a1310;
+      --espresso-soft: #2b201a;
+      --cream: #fdfaf5;
+      --cream-deep: #f4ede3;
+      --latte: #a67b5b;
+      --latte-dark: #79543b;
+      --ink: #332820;
+      --muted: #786e65;
+      --line: rgba(51, 40, 32, .13);
+      --white: #fff;
+      --shadow: 0 18px 50px rgba(35, 23, 15, .11);
+      --radius: 22px;
+      --ease: 240ms ease;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible, input:focus-visible {
+      outline: 3px solid #d9ad85;
+      outline-offset: 4px;
+    }
+    .container { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--latte-dark); font-size: .76rem; font-weight: 700;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+    .section { padding: 100px 0; }
+    .section-heading { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    .section-heading h2 {
+      margin: 13px 0 12px; color: var(--espresso);
+      font: 600 clamp(2.1rem, 4vw, 3.4rem)/1.13 "Playfair Display", serif;
+      letter-spacing: -.035em;
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      min-height: 50px; padding: 13px 22px; border: 1px solid transparent;
+      border-radius: 999px; cursor: pointer; font-size: .9rem; font-weight: 700;
+      transition: transform var(--ease), background var(--ease), color var(--ease), border-color var(--ease);
+    }
+    .btn { position: relative; overflow: hidden; }
+    .btn::after {
+      position: absolute; inset: 0; content: ""; pointer-events: none;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.16) 48%, transparent 72%);
+      transform: translateX(-130%); transition: transform 650ms ease;
+    }
+    .btn:hover::after { transform: translateX(130%); }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0) scale(.985); }
+    .btn-primary { color: var(--white); background: var(--latte-dark); }
+    .btn-primary:hover { background: var(--espresso); }
+    .btn-outline { border-color: rgba(255,255,255,.55); color: var(--white); background: transparent; }
+    .btn-outline:hover { color: var(--espresso); background: var(--white); }
+    .btn-light { background: var(--cream); color: var(--espresso); }
+    .btn-light:hover { background: var(--cream-deep); }
+
+    /* Navigation */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 1000;
+      color: var(--white); background: rgba(26, 19, 16, .88);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: box-shadow var(--ease), background var(--ease);
+    }
+    .site-header.scrolled { background: rgba(26,19,16,.97); box-shadow: 0 8px 28px rgba(0,0,0,.15); }
+    .site-header, .brand-mark { transition: background var(--ease), box-shadow var(--ease), border-color var(--ease), transform var(--ease); }
+    .brand:hover .brand-mark { transform: rotate(-8deg); border-color: #d2a47e; }
+    .nav-inner { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-mark {
+      display: grid; place-items: center; width: 38px; height: 38px;
+      border: 1px solid rgba(255,255,255,.45); border-radius: 50%;
+      color: #e1bc98; font: 700 1rem "Playfair Display", serif;
+    }
+    .brand-name { font: 700 1.35rem "Playfair Display", serif; letter-spacing: .04em; }
+    .brand-name span { color: #d2a47e; }
+    .nav-links { display: flex; align-items: center; gap: 30px; margin: 0; padding: 0; list-style: none; }
+    .nav-links a {
+      position: relative; padding: 8px 0; color: rgba(255,255,255,.82);
+      font-size: .82rem; font-weight: 600; transition: color var(--ease);
+    }
+    .nav-links a::after {
+      position: absolute; right: 0; bottom: 1px; left: 0; height: 2px;
+      background: #d2a47e; content: ""; transform: scaleX(0); transform-origin: left;
+      transition: transform var(--ease);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta { min-height: 42px; padding: 10px 17px; font-size: .8rem; }
+    .menu-toggle {
+      display: none; place-items: center; width: 44px; height: 44px;
+      border: 1px solid rgba(255,255,255,.25); border-radius: 50%;
+      color: var(--white); background: transparent; cursor: pointer;
+    }
+    .menu-toggle svg { width: 21px; height: 21px; }
+
+    /* Hero */
+    .hero {
+      position: relative; display: grid; min-height: min(800px, 100svh);
+      align-items: center; overflow: hidden; color: var(--white);
+      background: var(--espresso);
+      isolation: isolate;
+    }
+    .hero::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  content: "";
+  background: url("2.jpeg") center 52% / cover no-repeat;
+  animation: heroZoom 16s ease-in-out infinite alternate;
+}
+    .hero::after {
+      position: absolute; z-index: -1; inset: 0; content: "";
+      background: linear-gradient(90deg, rgba(19,13,10,.88) 0%, rgba(19,13,10,.64) 48%, rgba(19,13,10,.24) 100%),
+                  linear-gradient(0deg, rgba(19,13,10,.35), transparent 55%);
+    }
+    .hero-content { width: min(780px, 100%); padding: 150px 0 105px; }
+    .hero-content > * { animation: heroRise 850ms cubic-bezier(.2,.75,.25,1) both; }
+    .hero-content > *:nth-child(1) { animation-delay: 100ms; }
+    .hero-content > *:nth-child(2) { animation-delay: 220ms; }
+    .hero-content > *:nth-child(3) { animation-delay: 340ms; }
+    .hero-content > *:nth-child(4) { animation-delay: 460ms; }
+    .hero-content > *:nth-child(5) { animation-delay: 580ms; }
+    .hero .eyebrow { color: #e0b58d; }
+    .hero h1 {
+      margin: 23px 0 20px; max-width: 760px;
+      font: 600 clamp(3.5rem, 8.5vw, 7rem)/.99 "Playfair Display", serif;
+      letter-spacing: -.055em;
+    }
+    .hero h1 span { display: block; color: #d7ad87; font-style: italic; font-weight: 500; }
+    .hero-copy { max-width: 560px; margin: 0; color: rgba(255,255,255,.82); font-size: clamp(1rem, 1.7vw, 1.15rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 52px; color: rgba(255,255,255,.74); font-size: .82rem; }
+    .hero-note span { display: block; width: 38px; height: 1px; background: #d7ad87; }
+    .scroll-cue { position: absolute; right: max(24px, calc((100vw - 1120px)/2)); bottom: 38px; color: rgba(255,255,255,.72); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; writing-mode: vertical-rl; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(40px, 7vw, 90px); }
+    .about-photo { position: relative; min-height: 500px; }
+    .about-photo img { width: 100%; height: 500px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .photo-note {
+      position: absolute; right: -18px; bottom: 28px; max-width: 215px;
+      padding: 19px 22px; border-radius: 16px; color: var(--white);
+      background: var(--espresso); box-shadow: var(--shadow);
+    }
+    .photo-note strong { display: block; color: #e0b58d; font: 600 1.5rem "Playfair Display", serif; }
+    .photo-note span { font-size: .78rem; color: rgba(255,255,255,.76); }
+    .about-copy h2 { margin: 14px 0 22px; color: var(--espresso); font: 600 clamp(2.25rem, 4vw, 3.45rem)/1.12 "Playfair Display", serif; letter-spacing: -.035em; }
+    .about-copy h2 em { color: var(--latte-dark); font-weight: 500; }
+    .about-copy p { color: var(--muted); }
+    .about-copy .lead { color: var(--ink); font-size: 1.08rem; }
+    .about-signature { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
+    .signature-line { width: 40px; height: 1px; background: var(--latte); }
+    .about-signature span:last-child { font: italic 1.1rem "Playfair Display", serif; }
+
+    /* Values strip */
+    .values { padding: 30px 0; color: var(--white); background: var(--espresso-soft); }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .value-item { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 10px; }
+    .value-icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid rgba(215,173,135,.45); border-radius: 50%; color: #e0b58d; }
+    .value-icon svg { width: 20px; height: 20px; }
+    .value-item strong { display: block; font-size: .9rem; }
+    .value-item small { color: rgba(255,255,255,.62); font-size: .77rem; }
+
+    /* Menu */
+    .menu-section { background: #f5efe7; }
+    .menu-tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
+    .menu-count { color: var(--muted); font-size: .88rem; }
+    .menu-search-wrap { position: relative; width: min(100%, 320px); }
+    .menu-search-wrap svg { position: absolute; top: 50%; left: 15px; width: 18px; height: 18px; color: var(--muted); transform: translateY(-50%); }
+    .menu-search {
+      width: 100%; min-height: 46px; padding: 11px 15px 11px 43px;
+      border: 1px solid var(--line); border-radius: 999px; outline: none;
+      color: var(--ink); background: rgba(255,255,255,.7); transition: border var(--ease), box-shadow var(--ease);
+    }
+    .menu-search:focus { border-color: var(--latte); box-shadow: 0 0 0 4px rgba(166,123,91,.12); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+    .menu-card {
+      display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+      border: 1px solid rgba(51,40,32,.06); border-radius: var(--radius);
+      background: var(--cream); box-shadow: 0 8px 28px rgba(35,23,15,.045);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+    .menu-card { will-change: transform; }
+    .menu-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .menu-card:focus-within { box-shadow: 0 0 0 3px rgba(166,123,91,.2), var(--shadow); }
+    .menu-img { position: relative; height: 235px; overflow: hidden; background: #e6d9cb; }
+    .menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 500ms ease; }
+    .menu-card:hover .menu-img img { transform: scale(1.06); }
+    .menu-tag {
+      position: absolute; top: 15px; left: 15px; padding: 6px 11px;
+      border: 1px solid rgba(255,255,255,.35); border-radius: 999px;
+      color: var(--white); background: rgba(26,19,16,.72); backdrop-filter: blur(8px);
+      font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .menu-body { display: flex; flex: 1; flex-direction: column; padding: 22px; }
+    .menu-body h3 { margin: 0 0 9px; color: var(--espresso); font: 600 1.42rem/1.2 "Playfair Display", serif; }
+    .menu-body p { flex: 1; min-height: 74px; margin: 0 0 20px; color: var(--muted); font-size: .87rem; }
+    .menu-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 17px; border-top: 1px solid var(--line); }
+    .price-label { display: block; color: var(--muted); font-size: .67rem; }
+    .price { color: var(--latte-dark); font-size: 1.16rem; font-weight: 700; white-space: nowrap; }
+    .order-btn { min-height: 40px; padding: 9px 14px; font-size: .77rem; white-space: nowrap; }
+    .empty-menu { display: none; padding: 35px; text-align: center; color: var(--muted); }
+    .menu-footnote { margin: 24px 0 0; text-align: center; color: var(--muted); font-size: .78rem; }
+
+    /* Visit / contact */
+    .visit-section { position: relative; overflow: hidden; color: var(--white); background: var(--espresso); }
+    .visit-section::before { position: absolute; top: -160px; right: -100px; width: 400px; height: 400px; border: 1px solid rgba(215,173,135,.16); border-radius: 50%; content: ""; }
+    .visit-section::after { position: absolute; top: -100px; right: -40px; width: 280px; height: 280px; border: 1px solid rgba(215,173,135,.13); border-radius: 50%; content: ""; }
+    .visit-grid { position: relative; z-index: 1; display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .visit-copy .eyebrow { color: #e0b58d; }
+    .visit-copy h2 { margin: 15px 0 18px; color: var(--white); font: 600 clamp(2.5rem, 5vw, 4.1rem)/1.05 "Playfair Display", serif; letter-spacing: -.035em; }
+    .visit-copy p { max-width: 440px; color: rgba(255,255,255,.7); }
+    .visit-card { padding: 30px; border: 1px solid rgba(255,255,255,.13); border-radius: var(--radius); background: rgba(255,255,255,.045); }
+    .contact-row { display: grid; grid-template-columns: 42px 1fr; gap: 15px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .contact-row:first-child { padding-top: 0; }
+    .contact-row:last-of-type { border-bottom: 0; }
+    .contact-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #e0b58d; background: rgba(215,173,135,.12); }
+    .contact-icon svg { width: 20px; height: 20px; }
+    .contact-row strong { display: block; margin-bottom: 4px; font-size: .88rem; }
+    .contact-row p, .contact-row a { margin: 0; color: rgba(255,255,255,.7); font-size: .84rem; overflow-wrap: anywhere; }
+    .contact-row a:hover { color: #e0b58d; }
+    .visit-card .btn { width: 100%; margin-top: 12px; }
+
+    /* Footer */
+    .site-footer { padding: 48px 0 24px; color: rgba(255,255,255,.68); background: #120d0b; }
+    .footer-main { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; padding-bottom: 38px; }
+    .footer-brand p { max-width: 330px; margin: 16px 0 0; font-size: .86rem; }
+    .footer-title { margin: 0 0 14px; color: var(--white); font-size: .84rem; letter-spacing: .06em; text-transform: uppercase; }
+    .footer-links { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; font-size: .84rem; }
+    .footer-links a { transition: color var(--ease); }
+    .footer-links a:hover { color: #e0b58d; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); font-size: .76rem; }
+    .back-top {
+      position: fixed; right: 22px; bottom: 22px; z-index: 900;
+      display: grid; place-items: center; width: 45px; height: 45px;
+      border: 0; border-radius: 50%; color: var(--white); background: var(--latte-dark);
+      box-shadow: 0 8px 25px rgba(0,0,0,.2); cursor: pointer;
+      opacity: 0; pointer-events: none; transform: translateY(8px); transition: all var(--ease);
+    }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top svg { width: 20px; height: 20px; }
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 650ms ease, transform 650ms ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+    @keyframes heroRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 18px; }
+      .nav-cta { display: none; }
+      .about-grid { gap: 42px; }
+      .about-photo, .about-photo img { min-height: 420px; height: 420px; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .visit-grid { gap: 35px; }
+      .footer-main { gap: 28px; }
+    }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 36px, 520px); }
+      .section { padding: clamp(56px, 11vw, 74px) 0; }
+      .section-heading { margin-bottom: 32px; }
+      .section-heading h2 { font-size: clamp(2rem, 9vw, 2.65rem); }
+      .eyebrow { font-size: .68rem; letter-spacing: .13em; }
+      .btn { min-height: 48px; }
+      .site-header { padding-top: env(safe-area-inset-top); }
+      .nav-inner { min-height: 70px; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: fixed; inset: calc(70px + env(safe-area-inset-top)) 0 0; display: flex; flex-direction: column;
+        align-items: stretch; justify-content: flex-start; gap: 0; padding: 18px 24px 30px;
+        background: rgba(26,19,16,.985); transform: translateX(100%);
+        transition: transform 260ms ease; visibility: hidden; overflow-y: auto;
+      }
+      .nav-links.open { transform: translateX(0); visibility: visible; }
+      .nav-links li { border-bottom: 1px solid rgba(255,255,255,.1); }
+      .nav-links a { display: block; padding: 17px 2px; font-size: 1rem; }
+      .nav-links a::after { display: none; }
+      .hero { min-height: 760px; min-height: 100svh; min-height: 100dvh; }
+      .hero::after { background: linear-gradient(90deg, rgba(19,13,10,.82), rgba(19,13,10,.45)), linear-gradient(0deg, rgba(19,13,10,.48), transparent 75%); }
+      .hero-content { padding: calc(112px + env(safe-area-inset-top)) 0 88px; }
+      .hero h1 { font-size: clamp(3rem, 14.5vw, 5rem); overflow-wrap: anywhere; }
+      .hero-actions { gap: 10px; }
+      .hero-note { font-size: .76rem; }
+      .hero-copy { font-size: .98rem; }
+      .hero-note { margin-top: 38px; }
+      .scroll-cue { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 38px; }
+      .about-photo, .about-photo img { min-height: 0; height: 350px; }
+      .photo-note { right: 12px; bottom: 14px; }
+      .about-copy h2 { font-size: 2.65rem; }
+      .values-grid { grid-template-columns: 1fr; gap: 8px; }
+      .value-item { justify-content: flex-start; padding: 9px 0; }
+      .menu-grid { grid-template-columns: 1fr; gap: 18px; }
+      .menu-img { height: clamp(190px, 58vw, 270px); }
+      .menu-body { padding: 19px; }
+      .menu-body p { min-height: 0; }
+      .menu-body h3 { font-size: 1.3rem; }
+      .menu-tools { gap: 12px; }
+      .menu-count { font-size: .82rem; }
+      .visit-card { padding: clamp(18px, 5vw, 24px); }
+      .contact-row { gap: 12px; }
+      .contact-row p, .contact-row a { overflow-wrap: anywhere; }
+      .menu-tools { align-items: stretch; }
+      .menu-search-wrap { width: 100%; }
+      .visit-grid { grid-template-columns: 1fr; gap: 28px; }
+      .visit-card { padding: 22px; }
+      .footer-main { grid-template-columns: 1fr 1fr; gap: 30px 22px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { flex-direction: column; gap: 7px; }
+    }
+    @media (max-width: 480px) {
+      .nav-inner { gap: 12px; }
+      .brand { gap: 8px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-name { font-size: 1.15rem; }
+      .menu-toggle { width: 42px; height: 42px; }
+      .about-photo, .about-photo img { height: 300px; }
+      .photo-note { max-width: 190px; padding: 15px 17px; }
+      .values { padding: 22px 0; }
+      .value-item small { line-height: 1.5; }
+      .footer-main { gap: 25px 16px; }
+    }
+    @media (max-width: 380px) {
+      .container { width: calc(100% - 28px); }
+      .brand-name { font-size: 1.2rem; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .menu-bottom { align-items: flex-start; flex-direction: column; }
+      .order-btn { width: 100%; }
+      .footer-main { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+      .hero h1 { font-size: clamp(2.8rem, 14vw, 3.35rem); }
+      .hero-content { padding-top: 110px; }
+      .menu-bottom { gap: 10px; }
+    }
+    /* =================================
+   BANUA COFFEE - ADDITIONAL MENU
+================================= */
+
+.additional-menu {
+  padding: 85px 0;
+  background: #f5efe7;
+}
+
+.additional-menu .container {
+  max-width: 950px;
+  margin: auto;
+}
+
+.additional-heading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 42px;
+}
+
+.additional-heading .eyebrow {
+  color: #98704e;
+}
+
+.additional-heading h2 {
+  margin: 14px 0;
+  color: #332820;
+  font: 600 clamp(2.1rem, 5vw, 3rem)/1.15
+        "Playfair Display", serif;
+}
+
+.additional-heading p {
+  color: #897d71;
+  font-size: .95rem;
+  line-height: 1.8;
+}
+
+/* Keterangan pemesanan */
+.cashier-note {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  padding: 20px 24px;
+  border: 1px solid #e7d8c8;
+  border-radius: 12px;
+  background: #eee3d6;
+}
+
+.cashier-note-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  color: #fff;
+  background: #76543e;
+  font-size: 1.2rem;
+}
+
+.cashier-note strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #49372a;
+  font-size: .9rem;
+}
+
+.cashier-note span {
+  color: #806e5e;
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
+/* Kategori */
+.additional-category {
+  margin-bottom: 24px;
+  padding: 28px 30px;
+  border: 1px solid rgba(51,40,32,.07);
+  border-radius: 15px;
+  background: #fffdf9;
+  box-shadow: 0 7px 24px rgba(35,23,15,.04);
+}
+
+.additional-category h3 {
+  margin: 0 0 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e9dfd5;
+  color: #49372a;
+  font: 600 1.5rem "Playfair Display", serif;
+}
+
+/* Baris menu */
+.additional-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid #f0eae3;
+}
+
+.additional-item:last-child {
+  border-bottom: none;
+}
+
+.additional-item-name {
+  color: #493f37;
+  font-size: .92rem;
+  font-weight: 500;
+}
+
+.additional-item-desc {
+  display: block;
+  margin-top: 5px;
+  color: #988b7e;
+  font-size: .77rem;
+  line-height: 1.6;
+}
+
+.additional-item-price {
+  color: #98704e;
+  font-size: .95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Keterangan bawah */
+.additional-footer {
+  margin-top: 32px;
+  text-align: center;
+  color: #897d71;
+  font-size: .82rem;
+  line-height: 1.8;
+}
+
+@media(max-width:600px) {
+  .additional-menu {
+    padding: 60px 0;
+  }
+
+  .additional-category {
+    padding: 22px 18px;
+  }
+
+  .cashier-note {
+    padding: 17px;
+    align-items: flex-start;
+  }
+
+  .additional-item {
+    gap: 12px;
+  }
+
+  .additional-item-name {
+    font-size: .86rem;
+  }
+
+  .additional-item-price {
+    font-size: .88rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <nav class="container nav-inner" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Banua Coffee, kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">B.</span>
+        <span class="brand-name">BANUA<span>.</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Cerita</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Lokasi</a></li>
+        <li><a href="#other-menu">Additional Menu</a></li>
+      </ul>
+      <a class="btn btn-primary nav-cta" href="#menu">Lihat Menu <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">A Taste of Heritage</span>
+          <h1 id="heroTitle">Banua <span>Coffee.</span></h1>
+          <p class="hero-copy">Rasakan kehangatan autentik biji kopi pilihan dari tanah nusantara, disajikan dengan hati.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#menu">Jelajahi Rasa <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#about">Cerita Kami</a>
+          </div>
+          <div class="hero-note"><span aria-hidden="true"></span> Kopi berkualitas, cerita yang dekat.</div>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Scroll untuk menjelajah ↓</div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo reveal">
+          <img src="9.jpeg" alt="Barista menuangkan kopi dengan metode seduh" loading="lazy">
+          <div class="photo-note">
+            <strong>Dari tanah</strong>
+            <span>Untuk jiwa, dalam setiap cangkir.</span>
+          </div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="eyebrow">Filosofi Kami</span>
+          <h2>Warisan di setiap <em>cangkir.</em></h2>
+          <p class="lead">“Banua” adalah rumah. Kami ingin setiap sesapan kopi membawa Anda kembali ke rasa nyaman seperti di rumah sendiri.</p>
+          <p>Kami bekerja sama langsung dengan petani lokal untuk memastikan setiap biji kopi dipanen secara etis dan disangrai sempurna, sehingga karakter uniknya dapat dinikmati dengan maksimal.</p>
+          <p>Lebih dari sekadar kafe, Banua Coffee adalah ruang komunitas tempat cerita dibagikan, ide tumbuh, dan koneksi tercipta.</p>
+          <div class="about-signature"><span class="signature-line"></span><span>Hangat, jujur, dan bersahaja.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" aria-label="Nilai Banua Coffee">
+      <div class="container values-grid">
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s7-4.5 7-11V5l-7-3-7 3v5c0 6.5 7 11 7 11Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><strong>Bahan Pilihan</strong><small>Rasa yang dijaga dengan cermat</small></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/></svg></span>
+          <div><strong>Dukung Lokal</strong><small>Menghargai hasil bumi nusantara</small></div>
+        </div>
+        <div class="value-item">
+          <span class="value-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <div><strong>Ruang Bersama</strong><small>Tempat cerita dan ide bertemu</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Racikan Istimewa Barista Kami</span>
+          <h2>Signature Menu</h2>
+          <p>Temukan teman yang pas untuk jeda dan cerita hari ini.</p>
+        </div>
+
+        <div class="menu-tools reveal">
+          <span class="menu-count" id="menuCount" aria-live="polite">5 pilihan untuk dinikmati</span>
+          <label class="menu-search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+            <input class="menu-search" id="menuSearch" type="search" placeholder="Cari menu..." aria-label="Cari menu berdasarkan nama">
+          </label>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="menu-card reveal" data-name="es kopi gula banua" data-category="coffee">
+            <div class="menu-img">
+              <img src="7.jpeg" alt="Es kopi susu dalam gelas" loading="lazy">
+              <span class="menu-tag">Favorit</span>
+            </div>
+            <div class="menu-body">
+              <h3>Es Kopi Gula Banua</h3>
+              <p>Perpaduan espresso arabika, susu segar, dan gula aren premium asli.</p>
+              <div class="menu-bottom">
+                <div><span class="price-label">Harga</span><span class="price">Rp 28.000</span></div>
+                <a class="btn btn-primary order-btn" href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20mau%20pesan%20Es%20Kopi%20Gula%20Banua%20(Rp%2028.000)." target="_blank" rel="noopener noreferrer">Pesan <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-name="v60 single origin" data-category="coffee">
+            <div class="menu-img">
+              <img src="4.jpeg" alt="Kopi hasil seduhan manual" loading="lazy">
+              <span class="menu-tag">Brew</span>
+            </div>
+            <div class="menu-body">
+              <h3>Cold Brew</h3>
+              <p>Pilihan biji kopi Flores, Java, atau Sumatra yang diseduh manual untuk menonjolkan karakter rasa.</p>
+              <div class="menu-bottom">
+                <div><span class="price-label">Harga</span><span class="price">Rp 35.000</span></div>
+                <a class="btn btn-primary order-btn" href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20mau%20pesan%20V60%20Single%20Origin%20(Rp%2035.000)." target="_blank" rel="noopener noreferrer">Pesan <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-name="Ice Cream Vanilla" data-category="snack">
+            <div class="menu-img">
+              <img src="icv.png" alt="Ice Cream Vanilla" loading="lazy">
+              <span class="menu-tag">Dessert & Ice Cream</span>
+            </div>
+            <div class="menu-body">
+              <h3>Ice Cream Vanilla</h3>
+              <p>Ice Cream Vanilla yang lembut & creamy, memiliki rasa manis yang pas dengan aroma vanillanya yang khas.</p>
+              <div class="menu-bottom">
+                <div><span class="price-label">Harga</span><span class="price">Rp 20.000</span></div>
+                <a class="btn btn-primary order-btn" href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20mau%20pesan%20Pisang%20Aroma%20Signature%20(Rp%2020.000)." target="_blank" rel="noopener noreferrer">Pesan <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+<article class="menu-card reveal" data-name="Cappuccino" data-category="coffee">
+  <div class="menu-img">
+    <img src="cp.png" alt="Cappuccino" loading="lazy">
+    <span class="menu-tag">Coffee</span>
+  </div>
+
+  <div class="menu-body">
+    <h3>Cappuccino</h3>
+    <p>Perpaduan espresso dengan susu steamed dan foam lembut yang creamy.</p>
+
+    <div class="menu-bottom">
+      <div>
+        <span class="price-label">Harga</span>
+        <span class="price">Rp 25.000</span>
+      </div>
+
+      <a class="btn btn-primary order-btn"
+         href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20mau%20pesan%20Cappuccino%20(Rp%2025.000)."
+         target="_blank"
+         rel="noopener noreferrer">
+        Pesan <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<article class="menu-card reveal" data-name="Matcha Latte" data-category="non-coffee">
+  <div class="menu-img">
+    <img src="ml.png" alt="Matcha Latte" loading="lazy">
+    <span class="menu-tag">Non Coffee</span>
+  </div>
+
+  <div class="menu-body">
+    <h3>Matcha Latte</h3>
+    <p>Matcha lembut dengan susu creamy, cocok untuk teman santai.</p>
+
+    <div class="menu-bottom">
+      <div>
+        <span class="price-label">Harga</span>
+        <span class="price">Rp 27.000</span>
+      </div>
+
+      <a class="btn btn-primary order-btn"
+         href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20mau%20pesan%20Matcha%20Latte%20(Rp%2027.000)."
+         target="_blank"
+         rel="noopener noreferrer">
+        Pesan <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</article>
+        </div>
+        <p class="empty-menu" id="emptyMenu">Menu yang kamu cari belum ditemukan. Coba kata kunci lain, ya.</p>
+        <p class="menu-footnote">Harga dan ketersediaan dapat dikonfirmasi langsung melalui WhatsApp.</p>
+      <div class="qr-menu reveal">
+</div>
+    </section>
+<section class="price-list-section" id="other-menu">
+  <div class="container price-list-container">
+
+    <div class="price-list-intro">
+      <span class="eyebrow">Our Complete Menu</span>
+      <p>Coffee, Non Coffee & Food</p>
+    </div>
+
+    <!-- ADDITIONAL MENU BANUA COFFEE -->
+<section class="additional-menu" id="other-menu">
+
+  <div class="container">
+
+    <!-- JUDUL -->
+    <div class="additional-heading reveal">
+      <span class="eyebrow">BANUA COFFEE</span>
+
+      <h2>Additional Menu</h2>
+
+      <p>
+        Lengkapi waktu santaimu dengan berbagai pilihan
+        kopi, minuman, dan hidangan favorit lainnya.
+      </p>
+    </div>
+
+    <!-- INFORMASI KASIR -->
+    <div class="cashier-note reveal">
+
+      <div class="cashier-note-icon">i</div>
+
+      <div>
+        <strong>Informasi Pemesanan</strong>
+        <span>
+          Berikut merupakan menu lainnya yang tersedia
+          di Banua Coffee. Seluruh menu pada daftar ini
+          dapat dipesan langsung melalui kasir.
+        </span>
+      </div>
+
+    </div>
+
+    <!-- BASIC COFFEE -->
+    <div class="additional-category reveal">
+
+      <h3>Basic Coffee</h3>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Americano</span>
+        <span class="additional-item-price">20K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          White
+          <small class="additional-item-desc">
+            Cappuccino / Coffee Latte / Piccolo
+          </small>
+        </span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Manual Brew
+          <small class="additional-item-desc">
+            Please ask our team for single origin available
+          </small>
+        </span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Andalan
+          <small class="additional-item-desc">
+            Es Kopi Banua (Medium)
+          </small>
+        </span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Es Kopi Banua (Large)
+        </span>
+        <span class="additional-item-price">28K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Baby Step</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Signature
+          <small class="additional-item-desc">
+            Kopisu Cereal / Bahagia / Semangat Before Sunset / Vanilla Latte
+          </small>
+        </span>
+        <span class="additional-item-price">32K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Dessert
+          <small class="additional-item-desc">
+            Affogato / Chocogato / Matchagato
+          </small>
+        </span>
+        <span class="additional-item-price">20K</span>
+      </div>
+
+    </div>
+
+    <!-- NON COFFEE -->
+    <div class="additional-category reveal">
+
+      <h3>Non Coffee</h3>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Lemon Tea / Lychee Tea
+        </span>
+        <span class="additional-item-price">22K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Peach Tea / Lychee Tea
+        </span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Dark Chocolate</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Matcha</span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Taro</span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Air Mineral</span>
+        <span class="additional-item-price">5K</span>
+      </div>
+
+    </div>
+
+    <!-- FOOD -->
+    <div class="additional-category reveal">
+
+      <h3>Food</h3>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Cheezy Fries</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Dimsum</span>
+        <span class="additional-item-price">17K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Kentang Goreng</span>
+        <span class="additional-item-price">22K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Pisang Goreng Banua</span>
+        <span class="additional-item-price">20K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Indomie Telur</span>
+        <span class="additional-item-price">20K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Indomie Goreng / Kuah
+        </span>
+        <span class="additional-item-price">15K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Nasi Goreng</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Nasi Ayam Palekko</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Nasi Ayam Goreng Kecap
+        </span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Nasi Tuna Suir</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Nasi Paru Rica</span>
+        <span class="additional-item-price">27K</span>
+      </div>
+
+    </div>
+
+    <!-- DRINK BY OM BEN -->
+    <div class="additional-category reveal">
+
+      <h3>Drink by Om Ben</h3>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Tradisional Coffee
+          <small class="additional-item-desc">
+            Vietnam Drip / Kopi Klotok
+          </small>
+        </span>
+        <span class="additional-item-price">19K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">
+          Kopi Mililiter
+          <small class="additional-item-desc">
+            Berdika Kelipatan / 50 ml
+          </small>
+        </span>
+        <span class="additional-item-price">7K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Es Kopi Keponakan</span>
+        <span class="additional-item-price">25K</span>
+      </div>
+
+      <div class="additional-item">
+        <span class="additional-item-name">Es Tjoklat Lorenk</span>
+        <span class="additional-item-price">22K</span>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="additional-footer">
+      <p>
+        Thank you for choosing Banua Coffee.<br>
+        Enjoy your moment, enjoy your coffee.
+      </p>
+    </div>
+
+  </div>
+</section>
+    <section class="section visit-section" id="contact">
+      <div class="container visit-grid">
+        <div class="visit-copy reveal">
+          <span class="eyebrow">Mampir, yuk</span>
+          <h2>Temukan ruang nyamanmu.</h2>
+          <p>Datang untuk menikmati kopi, berbagi cerita, atau sekadar mengambil jeda dari ramainya hari.</p>
+          <a class="btn btn-light" href="https://wa.me/628983291989?text=Halo%20Banua%20Coffee%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener noreferrer">Hubungi Kami <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="visit-card reveal">
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div><strong>Kunjungi Kami</strong><p>Jl. Biring Romang Lorong 6 No.12, Kapasa, Kec. Tamalanrea, Kota Makassar, Sulawesi Selatan 90235</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><strong>Jam Buka</strong><p>Setiap hari, pukul 15.00–23.00</p></div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="M8 10h8M8 14h5"/></svg></span>
+            <div><strong>WhatsApp</strong><a href="https://wa.me/628983291989" target="_blank" rel="noopener noreferrer">+62 898-3291-989</a></div>
+          </div>
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/frDjrFpLGRCL1fW36" target="_blank" rel="noopener noreferrer">📍 Petunjuk Arah Google Maps</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">B.</span><span class="brand-name">BANUA<span>.</span></span></a>
+          <p>Ruang nyaman untuk menikmati kopi berkualitas dan berbagi cerita. A Taste of Heritage.</p>
+        </div>
+        <div>
+          <h2 class="footer-title">Navigasi</h2>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">Cerita Kami</a></li>
+            <li><a href="#menu">Signature Menu</a></li>
+            <li><a href="#contact">Lokasi & Kontak</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-title">Ikuti Kami</h2>
+          <ul class="footer-links">
+            <li><a href="https://www.instagram.com/banuacoffee_/" target="_blank" rel="noopener noreferrer">Instagram · @banuacoffee_ ↗</a></li>
+            <li><a href="https://www.tiktok.com/@banuacoffee" target="_blank" rel="noopener noreferrer">TikTok · @banuacoffee ↗</a></li>
+            <li><a href="https://wa.me/628983291989" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Banua Coffee Roasters. Crafted by Kelompok 3.</span>
+        <span>Ora Et Labora · Dibuat dengan sepenuh hati.</span>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+
+  <script>
+    // Mobile navigation
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeNav() {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Buka menu navigasi');
+      document.body.classList.remove('menu-open');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeNav));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeNav();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 700) closeNav();
+    });
+
+    // Header shadow and back-to-top button
+    const header = document.querySelector('.site-header');
+    const backTop = document.getElementById('backTop');
+    function updateScrollUI() {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+      backTop.classList.toggle('visible', window.scrollY > 450);
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    updateScrollUI();
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Search/filter menu cards
+    const menuSearch = document.getElementById('menuSearch');
+    const menuCards = [...document.querySelectorAll('.menu-card')];
+    const menuCount = document.getElementById('menuCount');
+    const emptyMenu = document.getElementById('emptyMenu');
+
+    menuSearch.addEventListener('input', () => {
+      const query = menuSearch.value.trim().toLocaleLowerCase('id');
+      let visibleCount = 0;
+      menuCards.forEach(card => {
+        const matches = card.dataset.name.toLocaleLowerCase('id').includes(query) ||
+          card.textContent.toLocaleLowerCase('id').includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+      menuCount.textContent = `${visibleCount} menu ${visibleCount === 1 ? 'ditemukan' : 'ditemukan'}`;
+      emptyMenu.style.display = visibleCount ? 'none' : 'block';
+    });
+
+    // Reveal animations; fall back gracefully if IntersectionObserver is unavailable.
+    const revealItems = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item, index) => {
+        // Gentle stagger makes groups feel intentional without delaying the whole page.
+        if (item.classList.contains('menu-card')) item.style.transitionDelay = `${(index % 3) * 85}ms`;
+        revealObserver.observe(item);
+      });
+    } else {
+      revealItems.forEach(item => item.classList.add('is-visible'));
+    }
+
+    // Keep the copyright year current.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
